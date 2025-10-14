@@ -51,25 +51,26 @@ class Controller extends BaseController
             'page' => $page,
         ]);
 
-        if(!$response) abort(404);
-        $paginator = new LengthAwarePaginator(
-            new Collection($response['messages']),
-            $response['pagination']['total'],
-            $limit,
-            $page,
-        );
-        $paginator->setPath('/news');
+        if($response) {
+            $paginator = new LengthAwarePaginator(
+                new Collection($response['messages']),
+                $response['pagination']['total'],
+                $limit,
+                $page,
+            );
+            $paginator->setPath('/news');
 
-        if($request->get('ajax')) {
-            return [
-                'html' => view('components/news-list', ['paginator' => $paginator])->render(),
-                'last_page' => $paginator->lastPage() == $paginator->currentPage(),
-            ];
+            if($request->get('ajax')) {
+                return [
+                    'html' => view('components/news-list', ['paginator' => $paginator])->render(),
+                    'last_page' => $paginator->lastPage() == $paginator->currentPage(),
+                ];
+            }
         }
 
         return view('news', [
             'title' => 'Новости',
-            'paginator' => $paginator,
+            'paginator' => $paginator ?? [],
         ]);
     }
 
