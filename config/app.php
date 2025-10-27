@@ -188,6 +188,11 @@ return [
     /**
      * Template
      */
-    'template' => 'default'
+    'template' => 'default',
+
+    /**
+     * Site mode: place, project
+     */
+    'mode' => config('SITE_MODE', 'place'),
 
 ];
